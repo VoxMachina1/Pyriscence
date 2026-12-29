@@ -4,7 +4,7 @@ A personal, cold-storage archive of open model weights in their raw release form
 
 **The name.** Pyriscence is the botanical term for seed release triggered by fire. The pitch pine (*Pinus rigida*) holds its seeds in cones sealed shut with resin, sometimes for years, until a fire passes and the heat melts the seal — and the seeds fall on cleared, ash-fed ground at exactly the moment they can take root. If the fire that sweeps this landscape is governments banning open-weight models, or providers pulling them, this archive is the cone: the seeds of working AI, kept sealed against the fire, in raw form, on drives the author owns.
 
-Manifest v1, compiled 2026-11-14. Every size below was verified against the Hugging Face / GitHub / PyPI APIs at a pinned revision, except items marked `[E]` (estimate). GB = 10⁹ bytes throughout. Sizes are *canonical sets* — one copy of each weight component at release precision — not naive repo clones (see Traps).
+Manifest v1, compiled 2026-11-14; list updated 2026-12-29 (additions and swaps below verified against the Hugging Face / GitHub APIs on that date). Every size below was verified against the Hugging Face / GitHub / PyPI APIs at a pinned revision, except items marked `[E]` (estimate). GB = 10⁹ bytes throughout. Sizes are *canonical sets* — one copy of each weight component at release precision — not naive repo clones (see Traps).
 
 ## Why
 
@@ -22,12 +22,12 @@ This repository documents the method, the rules, and the exact pull process so a
 
 This list is ordered by **importance to the archive's purpose** — preserving working AI capability — not by size, and not by what fits on anyone's particular hardware. Importance is judged on three questions: does the archive still function without this entry? Is the capability replaceable from another entry? How unique or perishable is the artifact?
 
-- **The Core (~0.6 TB).** The archive works with only this. The enabling layer (engines, converters, runtime, utility models) plus one best-in-role working model for every job: general chat/reasoning, coding, vision, image, video, music, speech. If you build nothing else, build this.
+- **The Core (~0.7 TB).** The archive works with only this. The enabling layer (engines, converters, runtime, utility models) plus one best-in-role working model for every job: general chat/reasoning, coding, vision, image, video, music, speech. If you build nothing else, build this.
 - **Ring 2 — Depth (~1.4 TB).** Second options per job, larger workhorses, and lineage diversity: the fully-open models, the dense anchors in the 70–120B band, the efficiency-frontier flagship, and the full audiovisual bench. An archive with Core + Ring 2 has a credible answer for almost any task and no single lab's disappearance is fatal to any job.
-- **Ring 3 — Frontier (~11.6 TB).** The capability ceiling: the giant MoEs and the dense monuments. These are preserved because they are irreplaceable if pulled — not because they are the models anyone reaches for daily. This ring is most of the bytes and the least of the daily value, and the ordering says so on purpose.
-- **The Outer Ring (~2.8 TB, not in the totals).** Nice to have: priced, argued, and deliberately left out of the main list — superseded models, duplicate formats, license-compromised entries, and luxuries of scale. Each entry says why it was considered and why it sits outside.
+- **Ring 3 — Frontier (~12.3 TB).** The capability ceiling: the giant MoEs and the dense monuments. These are preserved because they are irreplaceable if pulled — not because they are the models anyone reaches for daily. This ring is most of the bytes and the least of the daily value, and the ordering says so on purpose.
+- **The Outer Ring (~3.4 TB, not in the totals).** Nice to have: priced, argued, and deliberately left out of the main list — superseded models, duplicate formats, license-compromised entries, and luxuries of scale. Each entry says why it was considered and why it sits outside.
 
-Cumulative: Core ≈ 0.59–0.62 TB · Core + Ring 2 ≈ 1.99–2.01 TB · the full list ≈ 13.6 TB, ≈ 15.0 TB with 10% par2 parity. Storage is deliberately not part of the ordering — how you house the rings is your own problem, and any mirrored pair plus checksums and parity satisfies the archive rules below.
+Cumulative: Core ≈ 0.76–0.78 TB · Core + Ring 2 ≈ 2.41–2.44 TB · the full list ≈ 14.7 TB, ≈ 16.2 TB with 10% par2 parity. Storage is deliberately not part of the ordering — how you house the rings is your own problem, and any mirrored pair plus checksums and parity satisfies the archive rules below.
 
 **A note on dense vs. MoE.** The frontier is mostly mixture-of-experts now, and the rings reflect that — but dense models earn specific places here that MoEs cannot fill. A dense checkpoint loads in every inference engine ever shipped, with no custom routing code to rot; it quantizes evenly with stock tooling (MoE expert mixes are exactly where quantization gets fragile); it is what the fine-tune ecosystem builds on; and the only fully-open lineages — weights, training data, and code all public — are dense. That is why the list carries dense anchors at 27B, 32B, 70B, ~119B, ~218B, and 405B alongside the MoE giants.
 
@@ -35,7 +35,7 @@ Cumulative: Core ≈ 0.59–0.62 TB · Core + Ring 2 ≈ 1.99–2.01 TB · the f
 
 1. **Raw release format first.** Archive safetensors as published by the lab. The release format *is* the untaxed format — modern labs ship FP8 or FP4-mix experts as the reference release. No community quants: a quant is a lossy derivative, and an archive should hold the thing derivatives are made from.
 2. **No GGUFs — with one ruled exception.** GGUFs are re-makeable from the raw files with the archived [llama.cpp](https://github.com/ggml-org/llama.cpp) toolchain, so they don't earn archive space. The exception is the [ds4](https://github.com/antirez/ds4) fast set (Ring 2): those files are custom imatrix mixes that are *not* re-makeable from raw weights with stock tooling. If a build can't be regenerated, it gets archived; if it can, it doesn't.
-3. **Full-repo snapshots, not just shards.** `config.json`, tokenizer, chat template, license, model card, and any custom modeling code the repo ships. Several models (Kimi K3, dots.ocr, ACE-Step, DeepSeek V4.1-Flash) carry code the weights are stranded without. Non-weight files are <0.1 GB per repo — the cheapest insurance in the whole archive.
+3. **Full-repo snapshots, not just shards.** `config.json`, tokenizer, chat template, license, model card, and any custom modeling code the repo ships. Several models (Kimi K3.1 Pro, dots.ocr, ACE-Step, DeepSeek V4.1-Flash) carry code the weights are stranded without. Non-weight files are <0.1 GB per repo — the cheapest insurance in the whole archive.
 4. **Pin the revision.** Every repo is pulled at a recorded Hugging Face revision SHA (listed for the LLM tables; captured at pull time for the rest). "The model" is not a stable thing; a revision is.
 5. **Canonical weight set only.** Several repos ship the same weights two or three times over in different layouts or formats. The archive counts — and pulls — one copy of each component, at release precision. This one rule avoided ~1.6 TB of pure duplication in the original manifest (see Traps).
 6. **Gated and perishable access first.** Pull order is locked: gated repos before public ones, before literally anything else. A license click-through accepted today can be tightened or revoked tomorrow; public Apache/MIT repos are not going anywhere as fast. For manual-gate models, securing the access comes first even before storage for the bytes exists — approval latency is not in your control.
@@ -71,7 +71,7 @@ Corrections this process caught, as a sample of why step 1 matters:
 | MiniMax-M3 (repo storage = 2× its weights) | ~1,708 GB storage | 854.17 GB |
 | Mistral Small 4 / Devstral Small 2 (consolidated + sharded) | 241.85 / 51.59 GB | 120.93 / 25.80 GB |
 
-## The Core — models (~530 GB)
+## The Core — models (~690 GB)
 
 One best-in-role working model per job, chosen for capability, license, and how widely the ecosystem supports it.
 
@@ -81,6 +81,7 @@ One best-in-role working model per job, chosen for capability, license, and how 
 |---|---|---|---:|---|---|
 | Qwen3.8-27B | [Qwen/Qwen3.8-27B](https://huggingface.co/Qwen/Qwen3.8-27B) | Apache-2.0 | 55.56 | `37561816e66b` | The current-generation dense flagship: the general model current and near-future tooling will target, in an architecture every engine runs. The Core's default brain. |
 | Qwen3.6-35B-A3B | [Qwen/Qwen3.6-35B-A3B](https://huggingface.co/Qwen/Qwen3.6-35B-A3B) | Apache-2.0 | 71.90 | `345d467b117d` | The MoE workhorse: 35B-class capability at ~3B active parameters — the best capability-per-watt in the working set, and the Core's second, complementary general model. |
+| Qwen4-35B-A3B | [Qwen/Qwen4-35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B) | Apache-2.0 | 113.65 | `c93e56b88723` | The new-generation MoE workhorse: Qwen's current 35B-class line at ~3B active parameters, Apache-2.0, with engine support already landed (vLLM, SGLang). It joins the previous generation rather than replacing it — generational depth in the Core's most-used slot. Official NVIDIA NVFP4/FP4 builds exist for serving; under rule 1 they are derivatives, not archive entries. |
 | Qwen3.5-9B | [Qwen/Qwen3.5-9B](https://huggingface.co/Qwen/Qwen3.5-9B) | Apache-2.0 | 19.31 | `c20223623576` | The small dense that runs anywhere, down to a modest laptop. Utility brain, triage, and the model that is never too big to load. |
 | Jackrong tuned 9B | [Jackrong/DeepSeek-V4-Pro-Qwen3.5-9B](https://huggingface.co/Jackrong/DeepSeek-V4-Pro-Qwen3.5-9B) | Apache-2.0 | 19.31 | `7d7edca1b1e8` | A community distillation of a frontier teacher into 9B — outsized reasoning for its size, and exactly the kind of one-author artifact that disappears without an archive. |
 | gpt-oss-20b | [openai/gpt-oss-20b](https://huggingface.co/openai/gpt-oss-20b) | Apache-2.0 | 13.76 | `6cee5e81ee83` | OpenAI's open-weights entry in its native MXFP4: small, permissive, and a lineage otherwise absent from the small end. |
@@ -94,6 +95,9 @@ One best-in-role working model per job, chosen for capability, license, and how 
 |---|---|---|---:|---|
 | Qwen3-VL-32B-Instruct | [Qwen/Qwen3-VL-32B-Instruct](https://huggingface.co/Qwen/Qwen3-VL-32B-Instruct) | Apache-2.0 | 66.71 | The archive's eyes: image and document understanding at working scale — screenshots, scans, diagrams, photos. |
 | dots.ocr | [dots-studio/dots.ocr](https://huggingface.co/dots-studio/dots.ocr) | MIT | 6.08 | Dedicated document OCR that does one job extremely well; the difference between an image of text and usable text. Tiny at the price. |
+| Granite Docling v2 2B | [ibm-granite/granite-docling-v2-2b](https://huggingface.co/ibm-granite/granite-docling-v2-2b) | Apache-2.0 | 5.37 | IBM's document-conversion model: pages in, structured markup out, tables and layout intact. A second, independent document-ingestion lineage next to dots.ocr, under Apache-2.0. |
+| Molmo3-8B | [allenai/Molmo3-8B](https://huggingface.co/allenai/Molmo3-8B) | Apache-2.0 | 34.78 | AllenAI's vision model from the fully-open OLMo lineage — the auditable-provenance argument, for eyes. Shipped in F32, so it costs double the bytes its size class suggests; the raw release form is the archive copy regardless. |
+| Mistral Multimodal Embed 1B | [mistralai/Mistral-Multimodal-Embed-1B](https://huggingface.co/mistralai/Mistral-Multimodal-Embed-1B) | Apache-2.0 | 2.48 | Embeddings across text and image in one space: search a document corpus by picture, or a photo library by words. Retrieval is what makes an archive usable, and this is the multimodal half of it. |
 
 ### Audiovisual generation
 
@@ -102,8 +106,9 @@ One best-in-role working model per job, chosen for capability, license, and how 
 | FLUX.1-schnell | [black-forest-labs/FLUX.1-schnell](https://huggingface.co/black-forest-labs/FLUX.1-schnell) | Apache-2.0, gated | 33.72 | Fast, permissively-licensed image generation — the everyday image model. |
 | SDXL Base 1.0 | [stabilityai/stable-diffusion-xl-base-1.0](https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0) | OpenRAIL++, public | 6.94 | The ecosystem anchor: a decade of tooling, fine-tunes, and workflows assumes this checkpoint exists. Costs almost nothing to keep. |
 | LTX-2.5 | [Lightricks/LTX-2.5](https://huggingface.co/Lightricks/LTX-2.5) | LTX-2 Community, gated | 71.38 | The current video-generation flagship on this list — the one video model the Core cannot be without. |
-| ACE-Step 1.5 | [ACE-Step/Ace-Step1.5](https://huggingface.co/ACE-Step/Ace-Step1.5) | MIT | 10.03 | Music generation under a fully permissive license, at a tenth of a percent of the archive's size. |
+| ACE-Step 1.5 | [ACE-Music/Ace-Step1.5](https://huggingface.co/ACE-Music/Ace-Step1.5) | MIT | 10.03 | Music generation under a fully permissive license, at a tenth of a percent of the archive's size. |
 | Parakeet TDT 0.6B v3 | [nvidia/parakeet-tdt-0.6b-v3](https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3) | CC-BY-4.0 | 2.51 | Very fast speech-to-text; a second ASR lineage alongside Whisper (in the enabling layer), because transcription is infrastructure. |
+| Cohere Transcribe 2.0 | [CohereLabs/cohere-transcribe-2.0](https://huggingface.co/CohereLabs/cohere-transcribe-2.0) | Apache-2.0 | 4.29 | A third speech-to-text lineage, and the only one of the three under plain Apache-2.0. Transcription is infrastructure; infrastructure gets redundancy. |
 | pyannote diarization chain | [pyannote/speaker-diarization-3.1](https://huggingface.co/pyannote/speaker-diarization-3.1) + [pyannote/segmentation-3.0](https://huggingface.co/pyannote/segmentation-3.0) + [pyannote/wespeaker-voxceleb-resnet34-LM](https://huggingface.co/pyannote/wespeaker-voxceleb-resnet34-LM) | MIT / CC-BY, gated | 0.03 | Who-spoke-when diarization. Nothing else on the list does this job, and it costs 30 MB. |
 
 ## The Core — enabling layer: tools, runtime, utility models (~65–90 GB [E])
@@ -156,7 +161,7 @@ Weights without a way to run them are half an archive. This layer is part of the
 - Your own agent/automation source and configs, and your evaluation material — *why:* weights without a way to drive or grade them are half an archive.
 - This manifest, the sha256 files, the par2 files, and a licenses folder with a copy of every model's license as pulled — *why:* licenses and checksums are the archive's provenance; lose them and you hold bytes you can neither verify nor justify.
 
-## Ring 2 — Depth (1,403.33 GB; 1,391.46 GB with the Wan dedup)
+## Ring 2 — Depth (1,655.75 GB; 1,643.88 GB with the Wan dedup)
 
 Second options per job, larger workhorses, and deliberate lineage diversity.
 
@@ -165,6 +170,7 @@ Second options per job, larger workhorses, and deliberate lineage diversity.
 | Model | Repo | License | GB | Revision | Why this was chosen |
 |---|---|---|---:|---|---|
 | DeepSeek V4 Flash | [deepseek-ai/DeepSeek-V4-Flash](https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash) | MIT | 159.64 | `60d8d70770c6` | The efficiency frontier: a 284B-class MoE in a 160 GB native release (FP4 experts + FP8). The largest model on this list that is genuinely cheap to serve — the bridge between the working set and the frontier. |
+| MiniMax-M3.1-Flash | [MiniMaxAI/MiniMax-M3.1-Flash](https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash) | minimax-community | 252.42 | `ce7f4df87d2e` | The Flash sibling of Ring 3's MiniMax M3: a 220B-class sparse MoE in a 252 GB FP8-class release set — frontier-lineage capability at depth-ring size. The license is MiniMax's community terms, flagged; the size-to-capability ratio earns the place. |
 | Qwen3.6-27B | [Qwen/Qwen3.6-27B](https://huggingface.co/Qwen/Qwen3.6-27B) | Apache-2.0 | 55.56 | `8f33b98937c6` | The previous-generation dense flagship, kept for generational depth: when a newer line breaks or changes behavior, the archive holds the generation before it. |
 | GLM-4.7-Flash | [zai-org/GLM-4.7-Flash](https://huggingface.co/zai-org/GLM-4.7-Flash) | MIT | 62.44 | `7dd20894a642` | Zhipu's fast MoE at working scale: a second lab's engineering in the Core's size band, under MIT. Diversity is a feature, not redundancy. |
 | gpt-oss-120b | [openai/gpt-oss-120b](https://huggingface.co/openai/gpt-oss-120b) | Apache-2.0 | 65.25 | `b5c939de8f75` | The big sibling of the Core's 20b: OpenAI's open line at near-frontier working scale, same permissive license. |
@@ -199,7 +205,7 @@ Repo: [antirez/deepseek-v4-gguf](https://huggingface.co/antirez/deepseek-v4-gguf
 
 Not taken: the Q4K-experts build (164.63 GB), the MXFP4 build (155.98 GB), and all V4 Pro GGUFs — taxed copies of models already archived raw.
 
-## Ring 3 — Frontier (11,645.36 GB)
+## Ring 3 — Frontier (12,271.77 GB)
 
 The capability ceiling. Archived because it is irreplaceable if pulled, in full knowledge that it is the least-used part of the list.
 
@@ -208,15 +214,16 @@ The capability ceiling. Archived because it is irreplaceable if pulled, in full 
 | Model | Repo | License | Format | GB | Revision | Why this was chosen |
 |---|---|---|---|---:|---|---|
 | GLM-5.2 | [zai-org/GLM-5.2](https://huggingface.co/zai-org/GLM-5.2) | MIT | BF16 | 1,506.69 | `cf457fa734ab` | The most permissively-licensed frontier giant: a 744B-class MoE under plain MIT. If only one frontier MoE survived scrutiny, its license argues for this one. (Its widely-posted "~429 GB int4" is a vendor re-quant, not an official release.) |
-| Kimi K3 | [moonshotai/Kimi-K3](https://huggingface.co/moonshotai/Kimi-K3) | kimi-k3 | MXFP4 experts + BF16 | 1,560.94 | `f831ab668142` | Moonshot's frontier entry: an independent Chinese-lab lineage with its own architecture and custom code — diversity at the very top of the capability range. |
+| Kimi K3.1 Pro | [moonshotai/Kimi-K3.1-Pro](https://huggingface.co/moonshotai/Kimi-K3.1-Pro) | kimi-k3.1-pro | FP4-class experts + BF16 | 1,561.29 | `c51ef0766d2c` | Moonshot's frontier entry, current generation: an independent Chinese-lab lineage with its own architecture and custom code — diversity at the very top of the capability range. Replaces Kimi K3, which it supersedes. |
 | Muse Spark Open | [meta-models/Muse-Spark-Open-816B-A42B](https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B) | muse-model-license, manual gate | BF16 | 1,644.33 | `4c0e167c8b7a` | Meta's open frontier release at 816B class — the largest single entry on the list, and a manual-gate model, which under rule 6 makes its access the most perishable thing here. |
 | Mistral-Large-4-1T-A52B | [mistralai/Mistral-Large-4-1T-A52B](https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B) | LICENSE in repo | FP8 | 1,060.55 | `af26e7869af6` | Europe's frontier: a ~1T-class MoE from the lab that kept open weights credible in the West. A geopolitical diversity pick as much as a capability one. |
 | DeepSeek V4 Pro | [deepseek-ai/DeepSeek-V4-Pro](https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro) | MIT | FP4 experts + FP8 | 864.72 | `b5968e9190ef` | The flagship of the reference open-MoE lineage — the family that reset the field's cost expectations. The archive's frontier section is incomplete without DeepSeek's best. |
-| DeepSeek V4.1-Flash-1017 | [deepseek-ai/DeepSeek-V4.1-Flash-1017](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017) | MIT | FP4 experts + FP8 | 510.30 | `08c8657f0229` | The V4 architecture scaled toward the frontier in its Flash form: the middle path between the Ring 2 Flash and the Pro, from the family's newest revision line. |
+| DeepSeek V4.1-Flash-1214 | [deepseek-ai/DeepSeek-V4.1-Flash-1214](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214) | MIT | FP4 experts + FP8 | 510.30 | `1589ebaad349` | The V4 architecture scaled toward the frontier in its Flash form: the middle path between the Ring 2 Flash and the Pro, from the family's newest revision line. Dated snapshots supersede — this replaces the -1017 snapshot at the same size. |
 | Nemotron 3 Ultra 550B | [nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16](https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16) | OpenMDW-1.1 | BF16 | 1,121.06 | `77df655d5e9f8` | NVIDIA's flagship open model: the hardware vendor's own frontier entry, under its open-data license. A US-lab lineage none of the others replicate. |
 | Qwen3-235B-A22B | [Qwen/Qwen3-235B-A22B](https://huggingface.co/Qwen/Qwen3-235B-A22B) | Apache-2.0 | BF16 | 470.19 | `8efa61729e24` | The most widely deployed big MoE of its generation — the baseline a generation of tooling, benchmarks, and fine-tunes was calibrated against. |
 | Llama 4 Maverick | [meta-llama/Llama-4-Maverick-17B-128E-Instruct](https://huggingface.co/meta-llama/Llama-4-Maverick-17B-128E-Instruct) | Llama 4 Community | BF16 | 803.20 | `73d14711bcc7` | Meta's Llama-4 flagship MoE, natively multimodal. Whatever one thinks of the license gate in front of it, the Llama line is historically central and its frontier entry belongs in a capability archive. |
 | MiniMax M3 | [MiniMaxAI/MiniMax-M3](https://huggingface.co/MiniMaxAI/MiniMax-M3) | MiniMax Community | BF16 | 854.17 | `d95e30cb912f` | MiniMax's flagship: another fully independent frontier lineage. At this ring, each additional lab is a separate bet against a separate disappearance. |
+| Ergo | [Amazon-FMR/Ergo](https://huggingface.co/Amazon-FMR/Ergo) | amazon-ergo-open-weight-license | FP4-class experts + BF16 | 626.06 | `6c3135eb42c8` | Amazon's frontier entry: a 1.1T-class MoE from a lab with no other seat on this list. The license is custom, not Apache, and is flagged as such; the lineage diversity at frontier scale earns the place anyway. |
 
 ### Frontier dense
 
@@ -225,7 +232,7 @@ The capability ceiling. Archived because it is irreplaceable if pulled, in full 
 | Llama 3.1 405B Instruct | [meta-llama/Llama-3.1-405B-Instruct](https://huggingface.co/meta-llama/Llama-3.1-405B-Instruct) | Llama 3.1, manual gate | 811.71 | `be673f326cab` | The dense monument: the largest dense open release ever made, and likely the high-water mark of the dense era. It loads anywhere, quantizes evenly, and anchors the dense argument at frontier scale. |
 | Command A+ (05-2026, BF16) | [CohereLabs/command-a-plus-05-2026-bf16](https://huggingface.co/CohereLabs/command-a-plus-05-2026-bf16) | Apache-2.0, public | 437.50 | `5fb6fde5fd12` | A ~218B-class dense flagship from Cohere — an enterprise/RAG-shaped lineage nothing else here replicates — and this generation it ships under Apache-2.0 where its predecessor was non-commercial. The second dense monument, at half the first one's size. |
 
-## The Outer Ring — nice to have (~2,825 GB, not in the totals)
+## The Outer Ring — nice to have (~3,449 GB, not in the totals)
 
 Priced and argued, then left outside on purpose. Any of these can be promoted by the same verification pass that built the main list; none is required for the archive to be complete.
 
@@ -242,19 +249,26 @@ Priced and argued, then left outside on purpose. Any of these can be promoted by
 | ACE-Step XL DiT | 19.95 GB | A larger music DiT for the Core's ACE-Step. Outside because the base model covers the job; this is quality headroom, not a new capability. |
 | DSpark support module (in the ds4 repo) | 5.99 GB | An optional add-on near the Ring 2 exception set. Outside because the fast set runs without it. |
 | [Systran/faster-whisper-large-v3](https://huggingface.co/Systran/faster-whisper-large-v3) | 3.09 GB | Whisper in CTranslate2 format, ready to run. Outside because it is a re-derivable conversion of a model already archived in reference form. |
+| [mistralai/NemoChonk-Nano-95B-A7B-Preview](https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview) | 63.29 GB | Mistral 5's working-scale MoE (95B class, ~7B active), with engine support already landed — Ollama imports it, colibri runs it down to a V100. Outside for now because it is a Preview under a custom license; a GA release under better terms promotes it. |
+| [tencent/Hy4.1-flash](https://huggingface.co/tencent/Hy4.1-flash) | 440.53 GB | Tencent's efficiency-frontier MoE (220B including a 64B Engram embedding table, 12B active), a challenger to the Ring 2 DeepSeek V4 Flash slot; an official INT4 build exists at 215.39 GB. Outside pending a canonical-set call on the Engram component and a read of the tencent-hy license against the archive's purpose. |
+| [nvidia/Nemotron-Labs-Cascade-3-30B-A3B](https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B) | 63.16 GB | NVIDIA's agentic-coding MoE, post-trained specifically for coding agents — a direct challenger to the Core's Qwen3-Coder on role. Outside because its OpenMDW-1.1 license is weaker than the incumbent's Apache-2.0 and the job is already covered twice. |
+| [nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16](https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16) | 8.23 GB | A looped/recurrent 4B — a genuinely novel architecture, the kind of experiment that either dies quietly or becomes a lineage. Outside because engine support is still an unmerged vLLM PR; an archive entry nothing can run yet is a bet, and this ring is where bets wait. The GGUF/NVFP4 sibling repos are derivatives, not entries. |
+| [ibm-granite/granite-switch-4.2-preview](https://huggingface.co/ibm-granite/granite-switch-4.2-preview) | 19.15 GB | A modular checkpoint — base model, safety adapter, and classification probes in one set, Apache-2.0. Outside because it is a preview; a GA release promotes it to a utility-layer candidate. |
+| [black-forest-labs/flung-8b](https://huggingface.co/black-forest-labs/flung-8b) | 18.06 GB | Black Forest Labs' 9B entry beyond the FLUX line. Outside because CC-BY-NC-4.0 is a non-commercial license, and this archive's point is not needing permission. |
+| [google/magenta-realtime-3](https://huggingface.co/google/magenta-realtime-3) | 10.77 GB | Google's realtime music-generation model, CC-BY-4.0. The canonical set is the safetensors checkpoint (9.47 GB) plus its required spectrostream and MusicCoCa tflite resources; the .mlxfn files in the repo are Apple MLX conversions and stay out under rule 1. Outside because realtime generation is a niche the Core's music models don't cover but also don't need to — yet. |
 
 ## Totals by ring
 
 | Ring | GB |
 |---|---:|
-| Core — models | 529.63 |
+| Core — models | 690.20 |
 | Core — enabling layer (tools, runtime, utility) | ~65–90 [E] |
-| Ring 2 — Depth | 1,403.33 (1,391.46 with the Wan dedup) |
-| Ring 3 — Frontier | 11,645.36 |
-| **Full list** | **~13,631–13,656 ≈ 13.6 TB** |
-| par2 recovery files at 10% | ~1,363–1,366 |
-| **Full list with parity** | **~14,995–15,022 ≈ 15.0 TB** |
-| Outer Ring (not counted) | ~2,825 |
+| Ring 2 — Depth | 1,655.75 (1,643.88 with the Wan dedup) |
+| Ring 3 — Frontier | 12,271.77 |
+| **Full list** | **~14,683–14,708 ≈ 14.7 TB** |
+| par2 recovery files at 10% | ~1,468–1,471 |
+| **Full list with parity** | **~16,151–16,178 ≈ 16.2 TB** |
+| Outer Ring (not counted) | ~3,449 |
 
 ## The pull process — a reproducible runbook
 
@@ -442,8 +456,9 @@ One line per model in your copy of the list: repo, revision, date pulled, canoni
 
 ## Keeping the list current
 
-Models earn, hold, or lose their ring the same way they got it: a verification pass against the primary APIs, judged on the three importance questions at the top of this document. New generations replace their predecessors in the Core (the old generation drops a ring, it does not vanish); new lineages enter at Ring 2 until they prove a job; the Outer Ring is reviewed whenever a license changes — a license loosening is the most common way an outer entry gets promoted, and a tightening is how a listed model gets flagged for priority pulling under rule 6. Sizes and revisions are as verified on 2026-11-14; upstream repos change, and a re-verification that finds a changed revision is a finding, not a nuisance.
+Models earn, hold, or lose their ring the same way they got it: a verification pass against the primary APIs, judged on the three importance questions at the top of this document. New generations replace their predecessors in the Core (the old generation drops a ring, it does not vanish); new lineages enter at Ring 2 until they prove a job; the Outer Ring is reviewed whenever a license changes — a license loosening is the most common way an outer entry gets promoted, and a tightening is how a listed model gets flagged for priority pulling under rule 6. Sizes and revisions are as verified on 2026-11-14, with the 2026-12-29 update verified on that date; upstream repos change, and a re-verification that finds a changed revision is a finding, not a nuisance.
 
 ---
 
 *Model names, licenses, and trademarks belong to their respective owners. Archiving a model does not change its license — several entries above are non-commercial or community-licensed, and are flagged as such in the tables.*
+
