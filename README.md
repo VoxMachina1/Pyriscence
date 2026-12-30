@@ -461,4 +461,3 @@ Models earn, hold, or lose their ring the same way they got it: a verification p
 ---
 
 *Model names, licenses, and trademarks belong to their respective owners. Archiving a model does not change its license — several entries above are non-commercial or community-licensed, and are flagged as such in the tables.*
-
